@@ -224,10 +224,6 @@ require __DIR__ . '/header.php';
         <div class="alert alert-danger" role="alert"><?= escapeHtml($storageError) ?></div>
     <?php endif; ?>
 
-    <?php if (isset($_GET['added']) && $_GET['added'] === '1'): ?>
-        <div class="alert alert-success" role="status">Your memory is saved in the journal. Keep making memories! ✨</div>
-    <?php endif; ?>
-
     <section class="journal-section" id="journal" aria-labelledby="journal-title">
         <div class="section-heading">
             <div>
