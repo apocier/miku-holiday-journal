@@ -234,7 +234,10 @@ require __DIR__ . '/header.php';
                 <p class="eyebrow">YOUR SNOW DAY PLAYLIST</p>
                 <h2 id="journal-title">Winter memory library <span class="heading-sparkle">✦</span></h2>
             </div>
-            <span class="entry-count"><?= count($filteredEntries) ?> <?= count($filteredEntries) === 1 ? 'memory' : 'memories' ?></span>
+            <div class="journal-actions">
+                <span class="entry-count"><?= count($filteredEntries) ?> <?= count($filteredEntries) === 1 ? 'memory' : 'memories' ?></span>
+                <a class="btn btn-miku btn-add-entry" href="#new-entry">＋ Add entry</a>
+            </div>
         </div>
 
         <form class="search-panel row g-3 align-items-end" action="index.php" method="get">

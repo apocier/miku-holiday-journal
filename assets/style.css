@@ -106,6 +106,30 @@ a {
     color: var(--teal);
 }
 
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-link-add {
+    padding: 8px 12px;
+    border: 1px solid rgba(156, 232, 239, .3);
+    border-radius: 9px;
+    color: #d9fbff;
+    background: rgba(156, 232, 239, .1);
+    font-size: .82rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.nav-link-add:hover,
+.nav-link-add:focus-visible {
+    border-color: var(--teal);
+    color: #10233d;
+    background: var(--teal);
+}
+
 .page-shell {
     max-width: 1120px;
 }
@@ -359,6 +383,17 @@ a {
     color: #b7c6d2;
     background: rgba(255, 255, 255, .025);
     font-size: .76rem;
+}
+
+.journal-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-add-entry {
+    padding: 7px 12px;
+    font-size: .8rem;
 }
 
 .search-panel,
@@ -653,8 +688,27 @@ a {
         min-height: 66px;
     }
 
+    .nav-actions {
+        gap: 10px;
+    }
+
+    .nav-link-journal {
+        display: none;
+    }
+
     .brand-light {
         display: none;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .journal-actions {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
     }
 
     .hero-panel {

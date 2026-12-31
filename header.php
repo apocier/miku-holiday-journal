@@ -17,7 +17,10 @@
             <a class="navbar-brand brand-mark" href="index.php" aria-label="Miku's Holiday Journal home">
                 <span class="brand-icon"><img src="assets/miku-avatar.png" alt=""></span> ALDRICH'S HOLIDAYS <span class="brand-light">WINTER MEMORY MIX</span>
             </a>
-            <a class="nav-link-journal" href="#journal">Journal <span aria-hidden="true">↘</span></a>
+            <div class="nav-actions">
+                <a class="nav-link-journal" href="#journal">Journal <span aria-hidden="true">↘</span></a>
+                <a class="nav-link-add" href="#new-entry">＋ Add entry</a>
+            </div>
         </nav>
     </header>
     <div class="container page-shell">
