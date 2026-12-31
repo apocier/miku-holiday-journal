@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#07131f">
+    <title><?= escapeHtml($pageTitle ?? 'Holiday Journal') ?></title>
+    <link rel="icon" type="image/png" href="assets/miku-avatar.png">
+    <link rel="shortcut icon" type="image/png" href="assets/miku-avatar.png">
+    <link rel="apple-touch-icon" href="assets/miku-avatar.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/style.css" rel="stylesheet">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar navbar-expand site-nav container">
+            <a class="navbar-brand brand-mark" href="index.php" aria-label="Miku's Holiday Journal home">
+                <span class="brand-icon"><img src="assets/miku-avatar.png" alt=""></span> MIKU <span class="brand-light">MEMORY MIX</span>
+            </a>
+            <a class="nav-link-journal" href="#journal">Your journal <span aria-hidden="true">↘</span></a>
+        </nav>
+    </header>
+    <div class="container page-shell">
