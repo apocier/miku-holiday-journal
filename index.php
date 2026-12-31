@@ -210,13 +210,8 @@ require __DIR__ . '/header.php';
             </p>
             <a class="btn btn-miku" href="#new-entry">＋&nbsp; Add a memory</a>
         </div>
-        <div class="miku-card" aria-label="Snow Miku-inspired winter music illustration">
-            <div class="snowflake snowflake-one">❄</div>
-            <div class="snowflake snowflake-two">✧</div>
-            <div class="headphone halo"></div>
-            <div class="miku-orb"><span>SNOW MIKU</span><strong>❄</strong></div>
-            <div class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <p>SNOW · SONGS · SWEET MEMORIES</p>
+        <div class="miku-card">
+            <img class="hero-photo" src="assets/snow-miku-christmas.png" alt="Snow Miku celebrating Christmas with a wrapped present">
         </div>
     </section>
 

@@ -205,131 +205,20 @@ a {
 
 .miku-card {
     position: relative;
-    display: grid;
+    height: 240px;
     min-height: 240px;
-    place-items: center;
     overflow: hidden;
     border: 1px solid rgba(183, 223, 255, .25);
     border-radius: 20px;
-    background:
-        radial-gradient(ellipse at center, rgba(121, 199, 236, .23), transparent 62%),
-        rgba(12, 27, 52, .55);
 }
 
-.miku-card::before,
-.miku-card::after {
-    position: absolute;
-    width: 195px;
-    height: 195px;
-    border: 1px solid rgba(187, 222, 255, .15);
-    border-radius: 50%;
-    content: "";
-}
-
-.miku-card::after {
-    width: 245px;
-    height: 245px;
-}
-
-.halo {
-    position: absolute;
-    top: 36px;
-    left: 50%;
-    width: 90px;
-    height: 115px;
-    border: 2px solid rgba(156, 232, 239, .7);
-    border-radius: 50%;
-    transform: translateX(-50%);
-}
-
-.miku-orb {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    width: 126px;
-    height: 126px;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid rgba(210, 246, 255, .72);
-    border-radius: 50%;
-    color: #f5fcff;
-    background: linear-gradient(145deg, rgba(115, 202, 216, .9), rgba(108, 139, 195, .92));
-    box-shadow: 0 0 55px rgba(156, 211, 255, .35), inset 0 0 25px rgba(255, 255, 255, .24);
-}
-
-.miku-orb span {
-    font-size: .77rem;
-    font-weight: 800;
-    letter-spacing: .1em;
-}
-
-.miku-orb strong {
-    font-size: 2.5rem;
-    line-height: 1;
-}
-
-.snowflake {
-    position: absolute;
-    z-index: 2;
-    color: #e4fbff;
-    text-shadow: 0 0 14px rgba(193, 239, 255, .55);
-}
-
-.snowflake-one {
-    top: 30px;
-    left: 17%;
-    font-size: 1.45rem;
-}
-
-.snowflake-two {
-    right: 16%;
-    bottom: 45px;
-    color: var(--pink);
-    font-size: 1.2rem;
-}
-
-.music-bars {
-    position: absolute;
-    right: 20%;
-    bottom: 34px;
-    left: 20%;
-    display: flex;
-    height: 24px;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-}
-
-.music-bars i {
-    width: 3px;
-    height: 35%;
-    border-radius: 4px;
-    background: rgba(180, 226, 255, .72);
-}
-
-.music-bars i:nth-child(2),
-.music-bars i:nth-child(6) {
-    height: 70%;
-}
-
-.music-bars i:nth-child(3),
-.music-bars i:nth-child(5) {
+.hero-photo {
+    display: block;
+    width: 100%;
     height: 100%;
-}
-
-.music-bars i:nth-child(4) {
-    height: 55%;
-}
-
-.miku-card > p {
-    position: absolute;
-    bottom: 8px;
-    margin: 0;
-    color: #9cb8c4;
-    font-size: .54rem;
-    font-weight: 700;
-    letter-spacing: .15em;
+    min-height: 240px;
+    object-fit: cover;
+    object-position: center 34%;
 }
 
 .starter-note {
@@ -719,6 +608,7 @@ a {
     }
 
     .miku-card {
+        height: 200px;
         min-height: 200px;
     }
 
