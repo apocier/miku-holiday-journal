@@ -132,26 +132,26 @@ $filteredEntries = array_filter($entries, static function (array $entry) use ($q
     return mb_stripos($searchableText, $query, 0, 'UTF-8') !== false;
 });
 
-$pageTitle = 'Miku\'s Holiday Journal';
+$pageTitle = 'Snow Miku\'s Holiday Journal';
 require __DIR__ . '/header.php';
 ?>
 
 <main>
     <section class="hero-panel" aria-labelledby="hero-title">
         <div class="hero-copy">
-            <p class="eyebrow">HATSUNE MIKU'S WINTER MEMORY MIXTAPE</p>
-            <h1 id="hero-title">A little <span>winter magic</span>, saved forever.</h1>
+            <p class="eyebrow">SNOW MIKU'S WINTER MEMORY MIXTAPE</p>
+            <h1 id="hero-title">A little <span>snowy magic</span>, saved forever.</h1>
             <p class="hero-description">
-                Collect the cozy moments, favorite flavors, and happy surprises that made your holiday yours.
+                Collect the cozy moments, favorite flavors, and happy surprises that made your winter yours.
                 Add a memory to the journal, then find it again whenever you need a little sparkle.
             </p>
             <a class="btn btn-miku" href="#new-entry">＋&nbsp; Add a memory</a>
         </div>
-        <div class="miku-card" aria-label="Miku-inspired winter music illustration">
-            <div class="snowflake snowflake-one">✳</div>
-            <div class="snowflake snowflake-two">✦</div>
+        <div class="miku-card" aria-label="Snow Miku-inspired winter music illustration">
+            <div class="snowflake snowflake-one">❄</div>
+            <div class="snowflake snowflake-two">✧</div>
             <div class="headphone halo"></div>
-            <div class="miku-orb"><span>初音ミク</span><strong>♪</strong></div>
+            <div class="miku-orb"><span>SNOW MIKU</span><strong>❄</strong></div>
             <div class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
             <p>SNOW · SONGS · SWEET MEMORIES</p>
         </div>
@@ -159,7 +159,7 @@ require __DIR__ . '/header.php';
 
     <div class="starter-note">
         <span aria-hidden="true">❄</span>
-        Four sample memories are here to get you started—replace them with your own real holiday moments.
+        A few sample memories are here to get you started—replace them with your own real winter moments.
     </div>
 
     <?php if ($storageError !== ''): ?>
@@ -173,8 +173,8 @@ require __DIR__ . '/header.php';
     <section class="journal-section" id="journal" aria-labelledby="journal-title">
         <div class="section-heading">
             <div>
-                <p class="eyebrow">YOUR WINTER PLAYLIST</p>
-                <h2 id="journal-title">Memory library <span class="heading-sparkle">✦</span></h2>
+                <p class="eyebrow">YOUR SNOW DAY PLAYLIST</p>
+                <h2 id="journal-title">Winter memory library <span class="heading-sparkle">✦</span></h2>
             </div>
             <span class="entry-count"><?= count($filteredEntries) ?> <?= count($filteredEntries) === 1 ? 'memory' : 'memories' ?></span>
         </div>
@@ -245,8 +245,8 @@ require __DIR__ . '/header.php';
 
     <section class="form-section" id="new-entry" aria-labelledby="form-title">
         <div class="form-intro">
-            <p class="eyebrow">RECORD A NEW TRACK</p>
-            <h2 id="form-title">Save a holiday memory</h2>
+            <p class="eyebrow">ADD A NEW WINTER TRACK</p>
+            <h2 id="form-title">Save a winter memory</h2>
             <p>Your entry is saved to <code>journal.json</code> on this computer.</p>
         </div>
 
@@ -299,7 +299,7 @@ require __DIR__ . '/header.php';
                     <div class="form-text">Write at least 10 characters. Your words will be safely saved and displayed as text.</div>
                 </div>
                 <div class="col-12 d-flex flex-wrap align-items-center gap-3">
-                    <button class="btn btn-miku btn-save" type="submit">Save this memory&nbsp; ♡</button>
+                    <button class="btn btn-miku btn-save" type="submit">Save this memory&nbsp; ❄</button>
                     <span class="privacy-note">Only you, on this device, can add to this local journal.</span>
                 </div>
             </div>
