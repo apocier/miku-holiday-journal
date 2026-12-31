@@ -80,30 +80,93 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (mb_strlen($story, 'UTF-8') < 10) {
         $errors[] = 'Your story must be at least 10 characters long.';
     }
+
+    $photoFile = $_FILES['photo'] ?? null;
+    $photoTemporaryPath = null;
+    $photoExtension = null;
+    if ($photoFile !== null && !is_array($photoFile)) {
+        $errors[] = 'The uploaded photo could not be processed.';
+    } elseif (is_array($photoFile) && ($photoFile['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
+        $uploadError = $photoFile['error'] ?? UPLOAD_ERR_NO_FILE;
+        if ($uploadError !== UPLOAD_ERR_OK) {
+            $errors[] = $uploadError === UPLOAD_ERR_INI_SIZE || $uploadError === UPLOAD_ERR_FORM_SIZE
+                ? 'The photo must be 5 MB or smaller.'
+                : 'The photo upload failed. Please try again.';
+        } elseif (
+            !isset($photoFile['tmp_name'], $photoFile['size'])
+            || !is_string($photoFile['tmp_name'])
+            || !is_uploaded_file($photoFile['tmp_name'])
+        ) {
+            $errors[] = 'The uploaded photo could not be processed.';
+        } elseif ((int) $photoFile['size'] > 5 * 1024 * 1024) {
+            $errors[] = 'The photo must be 5 MB or smaller.';
+        } else {
+            $imageInfo = getimagesize($photoFile['tmp_name']);
+            $allowedImageTypes = [
+                IMAGETYPE_JPEG => 'jpg',
+                IMAGETYPE_PNG => 'png',
+                IMAGETYPE_GIF => 'gif',
+                IMAGETYPE_WEBP => 'webp',
+            ];
+            if ($imageInfo === false || !isset($allowedImageTypes[$imageInfo[2] ?? null])) {
+                $errors[] = 'Please upload a JPG, PNG, GIF, or WebP image.';
+            } else {
+                $photoTemporaryPath = $photoFile['tmp_name'];
+                $photoExtension = $allowedImageTypes[$imageInfo[2]];
+            }
+        }
+    }
+
     if ($storageError !== '') {
         $errors[] = 'Your entry cannot be saved until the journal file is fixed.';
     }
 
     if ($errors === []) {
-        array_unshift($entries, [
-            'title' => $title,
-            'date' => $date,
-            'category' => $category,
-            'mood' => $mood,
-            'story' => $story,
-        ]);
+        $photoPath = '';
+        $savedPhotoFile = null;
+        if ($photoTemporaryPath !== null && $photoExtension !== null) {
+            $uploadDirectory = __DIR__ . '/uploads';
+            if (!is_dir($uploadDirectory) && !mkdir($uploadDirectory, 0755, true) && !is_dir($uploadDirectory)) {
+                $errors[] = 'The photo folder could not be created. Check folder permissions.';
+            } else {
+                $photoFileName = bin2hex(random_bytes(16)) . '.' . $photoExtension;
+                $savedPhotoFile = $uploadDirectory . '/' . $photoFileName;
+                if (!move_uploaded_file($photoTemporaryPath, $savedPhotoFile)) {
+                    $errors[] = 'The photo could not be saved. Check folder permissions.';
+                    $savedPhotoFile = null;
+                } else {
+                    $photoPath = 'uploads/' . $photoFileName;
+                }
+            }
+        }
 
-        $json = json_encode(
-            $entries,
-            JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE
-        );
-        if ($json === false) {
-            $errors[] = 'The entry could not be encoded as JSON: ' . json_last_error_msg();
-        } elseif (file_put_contents($dataFile, $json . PHP_EOL, LOCK_EX) === false) {
-            $errors[] = 'The journal could not be saved. Check that the folder is writable.';
+        if ($errors !== []) {
+            $photoPath = '';
         } else {
-            header('Location: index.php?added=1#journal');
-            exit;
+            array_unshift($entries, [
+                'title' => $title,
+                'date' => $date,
+                'category' => $category,
+                'mood' => $mood,
+                'story' => $story,
+                'photo' => $photoPath,
+            ]);
+
+            $json = json_encode(
+                $entries,
+                JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE
+            );
+            if ($json === false) {
+                $errors[] = 'The entry could not be encoded as JSON: ' . json_last_error_msg();
+            } elseif (file_put_contents($dataFile, $json . PHP_EOL, LOCK_EX) === false) {
+                $errors[] = 'The journal could not be saved. Check that the folder is writable.';
+            } else {
+                header('Location: index.php?added=1#journal');
+                exit;
+            }
+            if ($errors !== [] && $savedPhotoFile !== null && is_file($savedPhotoFile)) {
+                unlink($savedPhotoFile);
+            }
         }
     }
 }
@@ -156,11 +219,6 @@ require __DIR__ . '/header.php';
             <p>SNOW · SONGS · SWEET MEMORIES</p>
         </div>
     </section>
-
-    <div class="starter-note">
-        <span aria-hidden="true">❄</span>
-        A few sample memories are here to get you started—replace them with your own real winter moments.
-    </div>
 
     <?php if ($storageError !== ''): ?>
         <div class="alert alert-danger" role="alert"><?= escapeHtml($storageError) ?></div>
@@ -227,8 +285,14 @@ require __DIR__ . '/header.php';
                     $entryDate = entryText($entry, 'date');
                     $parsedEntryDate = DateTimeImmutable::createFromFormat('!Y-m-d', $entryDate);
                     $displayDate = $parsedEntryDate !== false ? $parsedEntryDate->format('F j, Y') : $entryDate;
+                    $photoPath = entryText($entry, 'photo');
+                    $hasPhoto = preg_match('/\Auploads\/[a-f0-9]{32}\.(?:jpg|png|gif|webp)\z/', $photoPath) === 1
+                        && is_file(__DIR__ . '/' . $photoPath);
                     ?>
                     <article class="memory-card">
+                        <?php if ($hasPhoto): ?>
+                            <img class="memory-photo" src="<?= escapeHtml($photoPath) ?>" alt="Photo for <?= escapeHtml(entryText($entry, 'title')) ?>" loading="lazy">
+                        <?php endif; ?>
                         <div class="memory-card-top">
                             <span class="category-pill"><?= escapeHtml(entryText($entry, 'category')) ?></span>
                             <span class="mood-label">♪ <?= escapeHtml(entryText($entry, 'mood')) ?></span>
@@ -261,7 +325,7 @@ require __DIR__ . '/header.php';
             </div>
         <?php endif; ?>
 
-        <form class="entry-form" action="index.php#new-entry" method="post">
+        <form class="entry-form" action="index.php#new-entry" method="post" enctype="multipart/form-data">
             <div class="row g-3">
                 <div class="col-12 col-md-7">
                     <label for="title" class="form-label">Entry title</label>
@@ -297,6 +361,11 @@ require __DIR__ . '/header.php';
                     <label for="story" class="form-label">Your journal story</label>
                     <textarea class="form-control" id="story" name="story" rows="5" placeholder="What happened? Who was there? What made it special?" required><?= escapeHtml($form['story']) ?></textarea>
                     <div class="form-text">Write at least 10 characters. Your words will be safely saved and displayed as text.</div>
+                </div>
+                <div class="col-12">
+                    <label for="photo" class="form-label">Add a photo <span class="optional-label">(optional)</span></label>
+                    <input class="form-control photo-input" type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/gif,image/webp">
+                    <div class="form-text">JPG, PNG, GIF, or WebP. Maximum file size: 5 MB.</div>
                 </div>
                 <div class="col-12 d-flex flex-wrap align-items-center gap-3">
                     <button class="btn btn-miku btn-save" type="submit">Save this memory&nbsp; ❄</button>

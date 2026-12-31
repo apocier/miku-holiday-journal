@@ -1,17 +1,11 @@
 [
     {
-        "title": "Sample: Tree decorating and Miku songs",
-        "date": "2026-12-20",
-        "category": "Family",
+        "title": "Spent time with family and friends!",
+        "date": "2026-12-27",
+        "category": "Travel",
         "mood": "Happy",
-        "story": "We decorated the living room tree together while a winter playlist played. The mismatched ornaments made everyone laugh, and the whole room glowed by the end."
-    },
-    {
-        "title": "Sample: Cinnamon cookies fresh from the oven",
-        "date": "2026-12-22",
-        "category": "Food",
-        "mood": "Cozy",
-        "story": "We tried a new cookie recipe, dusted the counter with flour, and shared the warm first batch with tea. A few came out lopsided, but those were the tastiest."
+        "story": "Went with Iya, Daniel, Ynard, and my sister! Had fun and went to karaoke with them.",
+        "photo": "uploads/9016b1ef527e7c0ec3352f502cd15a80.jpg"
     },
     {
         "title": "Sample: A peaceful neighborhood walk",

@@ -437,6 +437,16 @@ a {
     background: linear-gradient(145deg, rgba(25, 45, 72, .97), rgba(16, 33, 57, .97));
 }
 
+.memory-photo {
+    display: block;
+    width: 100%;
+    max-height: 250px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(190, 219, 255, .16);
+    border-radius: 11px;
+    object-fit: cover;
+}
+
 .memory-card::after {
     position: absolute;
     top: -42px;
@@ -575,6 +585,26 @@ a {
 .form-text {
     color: #879cab;
     font-size: .76rem;
+}
+
+.photo-input {
+    padding: 7px;
+}
+
+.photo-input::file-selector-button {
+    margin: 0 10px 0 0;
+    padding: 7px 12px;
+    border: 0;
+    border-radius: 7px;
+    color: #10233d;
+    background: linear-gradient(115deg, #b5f5f2, #b9d8ff);
+    font-weight: 700;
+}
+
+.optional-label {
+    color: var(--muted);
+    font-size: .75rem;
+    font-weight: 500;
 }
 
 .btn-save {
