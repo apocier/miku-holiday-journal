@@ -305,7 +305,6 @@ require __DIR__ . '/header.php';
         <div class="form-intro">
             <p class="eyebrow">ADD A NEW WINTER TRACK</p>
             <h2 id="form-title">Save a winter memory</h2>
-            <p>Your entry is saved to <code>journal.json</code> on this computer.</p>
         </div>
 
         <?php if ($errors !== []): ?>
